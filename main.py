@@ -29,7 +29,7 @@ def create_array(rows, columns):
                     if choice == "1":
                         while True:
                             try:
-                                number = float(input(f"array[{i}][{j}] = "))
+                                number = float(input(f"array[{i}][{j}] = ").replace(",", "."))
                                 break
                             except ValueError:
                                 pass
