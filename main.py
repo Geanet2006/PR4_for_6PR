@@ -57,10 +57,32 @@ def column_averages(array):
         average = total / len(array)
         print(f"Столбец {j + 1}: {average:.6g}")
 
+def divide_by_max(array):
+    biggest = array[0][0]
+    for row in array:
+        for number in row:
+            if abs(number) > abs(biggest):
+                biggest = number
+
+    if biggest == 0:
+        print("Нельзя делить на ноль: все элементы равны нулю.")
+        return
+
+    new_array = []
+    for row in array:
+        new_row = []
+        for number in row:
+            new_row.append(number / biggest)
+        new_array.append(new_row)
+
+    print(f"Наибольший по модулю элемент: {biggest:.6g}")
+    show_array(new_array)
+
 def functions_menu(array):
     while True:
         print("\nВыполнение функций")
         print("a. №13. Среднее арифметическое каждого столбца")
+        print("b. №14. Деление на наибольший по модулю элемент")
         print("0. Назад")
         choice = input("Выбор: ")
 
@@ -68,6 +90,8 @@ def functions_menu(array):
             break
         elif choice == "a":
             column_averages(array)
+        elif choice == "b":
+            divide_by_max(array)
         else:
             print("Нет такого пункта.")
 
