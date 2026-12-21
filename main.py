@@ -96,6 +96,18 @@ def row_with_max_sum(array):
     print(f"Сумма: {max_sum:.6g}")
     show_array([array[best_row]])
 
+def row_with_max_average(array):
+    best_row = 0
+    max_average = sum(array[0]) / len(array[0])
+    for i in range(len(array)):
+        average = sum(array[i]) / len(array[i])
+        if average > max_average:
+            max_average = average
+            best_row = i
+
+    print(f"Номер строки: {best_row + 1}")
+    print(f"Среднее арифметическое: {max_average:.6g}")
+
 def functions_menu(array):
     while True:
         print("\nВыполнение функций")
@@ -103,6 +115,7 @@ def functions_menu(array):
         print("b. №14. Деление на наибольший по модулю элемент")
         print("c. №18. Перестановка первой и последней строк")
         print("d. №20. Строка с наибольшей суммой")
+        print("e. №25. Номер строки с максимальным средним")
         print("0. Назад")
         choice = input("Выбор: ")
 
@@ -116,6 +129,8 @@ def functions_menu(array):
             swap_rows(array)
         elif choice == "d":
             row_with_max_sum(array)
+        elif choice == "e":
+            row_with_max_average(array)
         else:
             print("Нет такого пункта.")
 
