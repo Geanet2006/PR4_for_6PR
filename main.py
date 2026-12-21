@@ -49,6 +49,28 @@ def show_array(array):
             print(f"{number:.6g}", end="\t")
         print()
 
+def column_averages(array):
+    for j in range(len(array[0])):
+        total = 0
+        for i in range(len(array)):
+            total += array[i][j]
+        average = total / len(array)
+        print(f"Столбец {j + 1}: {average:.6g}")
+
+def functions_menu(array):
+    while True:
+        print("\nВыполнение функций")
+        print("a. №13. Среднее арифметическое каждого столбца")
+        print("0. Назад")
+        choice = input("Выбор: ")
+
+        if choice == "0":
+            break
+        elif choice == "a":
+            column_averages(array)
+        else:
+            print("Нет такого пункта.")
+
 def main():
     rows = 0
     columns = 0
@@ -60,6 +82,7 @@ def main():
         print("1. Ввод размера массива")
         print("2. Создание массива")
         print("3. Просмотр массива")
+        print("4. Выполнение функций")
         print("5. Выход")
         choice = input("Выбор: ")
 
@@ -77,6 +100,11 @@ def main():
         elif choice == "3":
             if array:
                 show_array(array)
+            else:
+                print("Сначала создайте массив.")
+        elif choice == "4":
+            if array:
+                functions_menu(array)
             else:
                 print("Сначала создайте массив.")
         elif choice == "5":
