@@ -1,4 +1,5 @@
 from random import randint
+from math import isfinite
 
 def read_size():
     while True:
@@ -29,8 +30,9 @@ def create_array(rows, columns):
                     if choice == "1":
                         while True:
                             try:
-                                number = float(input(f"array[{i}][{j}] = "))
-                                break
+                                number = float(input(f"array[{i}][{j}] = ").replace(",", "."))
+                                if isfinite(number):
+                                    break
                             except ValueError:
                                 pass
                             print("Введите действительное число.")
