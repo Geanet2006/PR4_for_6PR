@@ -83,12 +83,26 @@ def swap_rows(array):
     print("Первая и последняя строки поменялись местами:")
     show_array(array)
 
+def row_with_max_sum(array):
+    best_row = 0
+    max_sum = sum(array[0])
+    for i in range(len(array)):
+        row_sum = sum(array[i])
+        if row_sum > max_sum:
+            max_sum = row_sum
+            best_row = i
+
+    print(f"Номер строки: {best_row + 1}")
+    print(f"Сумма: {max_sum:.6g}")
+    show_array([array[best_row]])
+
 def functions_menu(array):
     while True:
         print("\nВыполнение функций")
         print("a. №13. Среднее арифметическое каждого столбца")
         print("b. №14. Деление на наибольший по модулю элемент")
         print("c. №18. Перестановка первой и последней строк")
+        print("d. №20. Строка с наибольшей суммой")
         print("0. Назад")
         choice = input("Выбор: ")
 
@@ -100,6 +114,8 @@ def functions_menu(array):
             divide_by_max(array)
         elif choice == "c":
             swap_rows(array)
+        elif choice == "d":
+            row_with_max_sum(array)
         else:
             print("Нет такого пункта.")
 
