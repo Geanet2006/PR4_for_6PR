@@ -78,11 +78,17 @@ def divide_by_max(array):
     print(f"Наибольший по модулю элемент: {biggest:.6g}")
     show_array(new_array)
 
+def swap_rows(array):
+    array[0], array[-1] = array[-1], array[0]
+    print("Первая и последняя строки поменялись местами:")
+    show_array(array)
+
 def functions_menu(array):
     while True:
         print("\nВыполнение функций")
         print("a. №13. Среднее арифметическое каждого столбца")
         print("b. №14. Деление на наибольший по модулю элемент")
+        print("c. №18. Перестановка первой и последней строк")
         print("0. Назад")
         choice = input("Выбор: ")
 
@@ -92,6 +98,8 @@ def functions_menu(array):
             column_averages(array)
         elif choice == "b":
             divide_by_max(array)
+        elif choice == "c":
+            swap_rows(array)
         else:
             print("Нет такого пункта.")
 
