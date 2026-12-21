@@ -13,6 +13,7 @@ def read_size():
 
 def create_array(rows, columns):
     while True:
+        print("\n1. Вручную")
         print("2. Автоматически")
         print("0. Назад")
         choice = input("Выбор: ")
@@ -20,12 +21,21 @@ def create_array(rows, columns):
         if choice == "0":
             return None
 
-        if choice == "2":
+        if choice == "1" or choice == "2":
             array = []
             for i in range(rows):
                 row = []
                 for j in range(columns):
-                    number = randint(0, 100)
+                    if choice == "1":
+                        while True:
+                            try:
+                                number = float(input(f"array[{i}][{j}] = "))
+                                break
+                            except ValueError:
+                                pass
+                            print("Введите действительное число.")
+                    else:
+                        number = randint(0, 100)
                     row.append(number)
                 array.append(row)
             print("Массив создан.")
