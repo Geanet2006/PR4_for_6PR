@@ -43,6 +43,12 @@ def create_array(rows, columns):
 
         print("Нет такого пункта.")
 
+def show_array(array):
+    for row in array:
+        for number in row:
+            print(f"{number:.6g}", end="\t")
+        print()
+
 def main():
     rows = 0
     columns = 0
@@ -53,6 +59,7 @@ def main():
         print("\nГлавное меню")
         print("1. Ввод размера массива")
         print("2. Создание массива")
+        print("3. Просмотр массива")
         print("5. Выход")
         choice = input("Выбор: ")
 
@@ -67,6 +74,11 @@ def main():
                 new_array = create_array(rows, columns)
                 if new_array is not None:
                     array = new_array
+        elif choice == "3":
+            if array:
+                show_array(array)
+            else:
+                print("Сначала создайте массив.")
         elif choice == "5":
             print("Программа завершена.")
             break
