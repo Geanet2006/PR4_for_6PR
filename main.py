@@ -117,20 +117,30 @@ def functions_menu(array):
         print("d. №20. Строка с наибольшей суммой")
         print("e. №25. Номер строки с максимальным средним")
         print("0. Назад")
-        choice = input("Выбор: ")
+        choice = input("Выбор: ").lower()
 
         if choice == "0":
             break
         elif choice == "a":
             column_averages(array)
+            while input("0. Назад: ") != "0":
+                print("Введите 0.")
         elif choice == "b":
             divide_by_max(array)
+            while input("0. Назад: ") != "0":
+                print("Введите 0.")
         elif choice == "c":
             swap_rows(array)
+            while input("0. Назад: ") != "0":
+                print("Введите 0.")
         elif choice == "d":
             row_with_max_sum(array)
+            while input("0. Назад: ") != "0":
+                print("Введите 0.")
         elif choice == "e":
             row_with_max_average(array)
+            while input("0. Назад: ") != "0":
+                print("Введите 0.")
         else:
             print("Нет такого пункта.")
 
