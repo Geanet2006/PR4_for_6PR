@@ -49,6 +49,101 @@ def show_array(array):
             print(f"{number:.6g}", end="\t")
         print()
 
+def column_averages(array):
+    for j in range(len(array[0])):
+        total = 0
+        for i in range(len(array)):
+            total += array[i][j]
+        average = total / len(array)
+        print(f"Столбец {j + 1}: {average:.6g}")
+
+def divide_by_max(array):
+    biggest = array[0][0]
+    for row in array:
+        for number in row:
+            if abs(number) > abs(biggest):
+                biggest = number
+
+    if biggest == 0:
+        print("Нельзя делить на ноль: все элементы равны нулю.")
+        return
+
+    new_array = []
+    for row in array:
+        new_row = []
+        for number in row:
+            new_row.append(number / biggest)
+        new_array.append(new_row)
+
+    print(f"Наибольший по модулю элемент: {biggest:.6g}")
+    show_array(new_array)
+
+def swap_rows(array):
+    array[0], array[-1] = array[-1], array[0]
+    print("Первая и последняя строки поменялись местами:")
+    show_array(array)
+
+def row_with_max_sum(array):
+    best_row = 0
+    max_sum = sum(array[0])
+    for i in range(len(array)):
+        row_sum = sum(array[i])
+        if row_sum > max_sum:
+            max_sum = row_sum
+            best_row = i
+
+    print(f"Номер строки: {best_row + 1}")
+    print(f"Сумма: {max_sum:.6g}")
+    show_array([array[best_row]])
+
+def row_with_max_average(array):
+    best_row = 0
+    max_average = sum(array[0]) / len(array[0])
+    for i in range(len(array)):
+        average = sum(array[i]) / len(array[i])
+        if average > max_average:
+            max_average = average
+            best_row = i
+
+    print(f"Номер строки: {best_row + 1}")
+    print(f"Среднее арифметическое: {max_average:.6g}")
+
+def functions_menu(array):
+    while True:
+        print("\nВыполнение функций")
+        print("a. №13. Среднее арифметическое каждого столбца")
+        print("b. №14. Деление на наибольший по модулю элемент")
+        print("c. №18. Перестановка первой и последней строк")
+        print("d. №20. Строка с наибольшей суммой")
+        print("e. №25. Номер строки с максимальным средним")
+        print("0. Назад")
+        choice = input("Выбор: ").lower()
+
+        if choice == "0":
+            break
+        elif choice == "a":
+            column_averages(array)
+            while input("0. Назад: ") != "0":
+                print("Введите 0.")
+        elif choice == "b":
+            divide_by_max(array)
+            while input("0. Назад: ") != "0":
+                print("Введите 0.")
+        elif choice == "c":
+            swap_rows(array)
+            while input("0. Назад: ") != "0":
+                print("Введите 0.")
+        elif choice == "d":
+            row_with_max_sum(array)
+            while input("0. Назад: ") != "0":
+                print("Введите 0.")
+        elif choice == "e":
+            row_with_max_average(array)
+            while input("0. Назад: ") != "0":
+                print("Введите 0.")
+        else:
+            print("Нет такого пункта.")
+
 def main():
     rows = 0
     columns = 0
@@ -60,6 +155,7 @@ def main():
         print("1. Ввод размера массива")
         print("2. Создание массива")
         print("3. Просмотр массива")
+        print("4. Выполнение функций")
         print("5. Выход")
         choice = input("Выбор: ")
 
@@ -77,6 +173,11 @@ def main():
         elif choice == "3":
             if array:
                 show_array(array)
+            else:
+                print("Сначала создайте массив.")
+        elif choice == "4":
+            if array:
+                functions_menu(array)
             else:
                 print("Сначала создайте массив.")
         elif choice == "5":
